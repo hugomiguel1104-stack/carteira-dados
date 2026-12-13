@@ -350,6 +350,15 @@ def ler_ficha(pasta):
         if dados.get("moeda"):
             reg["moeda"] = dados["moeda"]
         reg["base_fv"] = "residual income" if dados.get("metodo") == "banco_ri" else "DCF base"
+        # v2.3 (template v6, 05-12-2026): retorno implicito (motor A, em %) e perfil. Sem `irr` e `preco`
+        # o sinal "Reduzir 1/3" do portal desaparece quando o pipeline regenera os dados.
+        if dados.get("irr") is not None:
+            reg["irr"] = float(dados["irr"])
+        elif dados.get("irr_implicita") is not None:          # fichas v5.0: fraccao
+            reg["irr"] = round(float(dados["irr_implicita"]) * 100, 2)
+        if dados.get("perfil"):
+            pf = dados["perfil"]
+            reg["perfil"] = pf if isinstance(pf, str) else " + ".join(pf)
     else:
         reg["fonte_campos"] = "ESTADO (regex)"
     reg["par"] = par_rf_erp(pasta, dados)
