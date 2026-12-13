@@ -1,0 +1,640 @@
+{
+ "ticker": "TSM",
+ "titulo": "TSMC (TSM, ADR) — DCF e Reverse DCF",
+ "subtitulo": "Camada 3. Camada 1 = TSM_Ficha.md. Modelo em USD por ADR (1 ADR = 5 accoes 2330.TW). Preco de 11-12-2026.",
+ "switches": {
+  "cadeia": "cash_opex",
+  "da_modo": "classes",
+  "motores": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ "mercado": {
+  "data": "2026-12-11",
+  "data_preco": "2026-12-11",
+  "moeda": "USD",
+  "preco": 330.97,
+  "shares": 5186.4,
+  "divida": 43246.6,
+  "caixa": 121564.6,
+  "nao_marketavel": 6798.0,
+  "pct_ponte": 0.5,
+  "minoritarios": 1371.7,
+  "pt_consenso": 590.09,
+  "preco_memo": 304.14
+ },
+ "wacc": {
+  "rf": 0.0488,
+  "erp": 0.05,
+  "beta_unlev": 1.5046,
+  "kd": 0.05,
+  "tax_wacc": 0.175,
+  "wacc_override": 0,
+  "required": 0.1314,
+  "crp": 0.0055,
+  "crp_fonte": "Damodaran ctryprem (actualizado 05-01-2026): Taiwan Aa3 CRP 0,78% menos EUA 0,23% = 0,55% incremental sobre o ERP americano da Kroll. Ponderacao por activos (producao ~90% em Taiwan), nao por receita.",
+  "crp_data": "2026-01-05",
+  "rf_metodo": "C",
+  "rf_fonte": "Treasury.gov, Daily Treasury Par Yield Curve, 10 Yr, 2026-12-11 (4,88%; lido via WebFetch porque o proxy da sessao bloqueia o custo_capital.py)",
+  "erp_fonte": "Kroll US ERP 5,0% (reafirmado a 2-09-2026) — custo_capital.json versao 2026-10-30b",
+  "beta_fonte": "Damodaran US Jan-2026, Semiconductor (N=66), unlevered corrected for cash 1,5046 — decisao do Hugo 13-12-2026 (dataset US). Regressao propria (ADR vs SPY, Alpha Vantage, nao CapIQ): 5A semanal 1,36 (R2 0,39), 2A semanal 1,65 (R2 0,58). Divergencia < 0,3 face ao sector: governa o sector (1,50) e a regressao 5A fica como sensibilidade."
+ },
+ "tv_activo": {
+  "g": 0.03,
+  "midyear": 1,
+  "ppe": 136983.7,
+  "vida_carteira": 6,
+  "vida_capex": 6.25,
+  "nwc": 0.06,
+  "meio_ano": 1,
+  "classes": [
+   {
+    "nome": "Maquinaria e equipamento (5 anos, 20-F nota 15)",
+    "peso": 0.75,
+    "vida": 5
+   },
+   {
+    "nome": "Edificios, salas limpas e instalacoes (10-20 anos)",
+    "peso": 0.25,
+    "vida": 15
+   }
+  ],
+  "carteira": [
+   {
+    "nome": "Maquinaria em servico",
+    "valor": 38500,
+    "vida": 3
+   },
+   {
+    "nome": "Edificios e terreno",
+    "valor": 21200,
+    "vida": 12
+   },
+   {
+    "nome": "EUI/CIP e adicoes recentes",
+    "valor": 77283.7,
+    "vida": 7
+   }
+  ]
+ },
+ "drivers": {
+  "ano": [
+   "Y1",
+   "Y2",
+   "Y3",
+   "Y4",
+   "Y5",
+   "Y6",
+   "Y7",
+   "Y8",
+   "Y9",
+   "Y10"
+  ],
+  "cresc": [
+   0.42,
+   0.25,
+   0.14,
+   0.1,
+   0.09,
+   0.08,
+   0.07,
+   0.06,
+   0.05,
+   0.045
+  ],
+  "opex": [
+   0.265,
+   0.27,
+   0.275,
+   0.285,
+   0.29,
+   0.295,
+   0.3,
+   0.305,
+   0.31,
+   0.315
+  ],
+  "capex": [
+   0.35,
+   0.34,
+   0.33,
+   0.33,
+   0.32,
+   0.32,
+   0.31,
+   0.31,
+   0.31,
+   0.31
+  ],
+  "tax": [
+   0.17,
+   0.17,
+   0.175,
+   0.175,
+   0.18,
+   0.18,
+   0.18,
+   0.18,
+   0.18,
+   0.18
+  ]
+ },
+ "base": {
+  "receita_ltm": 156550,
+  "ebit_ltm": 90736,
+  "label_base": "LTM Set-26"
+ },
+ "cenarios_nomeados": {
+  "Digestao 2028-29": {
+   "prob": 0.25,
+   "cresc": [
+    0.4,
+    0.1,
+    -0.08,
+    0.06,
+    0.1,
+    0.08,
+    0.07,
+    0.06,
+    0.05,
+    0.045
+   ],
+   "opex": [
+    0.265,
+    0.29,
+    0.33,
+    0.32,
+    0.31,
+    0.31,
+    0.315,
+    0.315,
+    0.315,
+    0.315
+   ],
+   "capex": [
+    0.35,
+    0.36,
+    0.31,
+    0.29,
+    0.29,
+    0.3,
+    0.3,
+    0.31,
+    0.31,
+    0.31
+   ]
+  },
+  "Ciclo normaliza": {
+   "prob": 0.5,
+   "base": true
+  },
+  "O ciclo paga (consenso)": {
+   "prob": 0.25,
+   "cresc": [
+    0.42,
+    0.29,
+    0.18,
+    0.16,
+    0.12,
+    0.1,
+    0.08,
+    0.07,
+    0.06,
+    0.05
+   ],
+   "opex": [
+    0.26,
+    0.26,
+    0.26,
+    0.26,
+    0.265,
+    0.27,
+    0.275,
+    0.28,
+    0.285,
+    0.29
+   ],
+   "capex": [
+    0.35,
+    0.32,
+    0.3,
+    0.29,
+    0.28,
+    0.28,
+    0.28,
+    0.28,
+    0.28,
+    0.28
+   ]
+  }
+ },
+ "escada": {
+  "probabilidades": {
+   "bull": 0.25,
+   "base": 0.5,
+   "bear": 0.25
+  },
+  "probabilidades_justificacao": "Default 25/50/25, declarado a 13-12-2026 antes de correr os valores.",
+  "perda_max_carteira": 0.02
+ },
+ "grelha": {
+  "eixo_linhas": [
+   -0.05,
+   -0.025,
+   0,
+   0.025,
+   0.05
+  ],
+  "eixo_colunas": [
+   -0.03,
+   -0.015,
+   0,
+   0.015,
+   0.03
+  ]
+ },
+ "tabela_wacc_g": {
+  "linhas": [
+   0.1,
+   0.11,
+   0.12,
+   0.1289,
+   0.14
+  ],
+  "colunas": [
+   0.02,
+   0.025,
+   0.03,
+   0.035,
+   0.04
+  ]
+ },
+ "seeds": {
+  "A": 0.09748219506815073,
+  "B": 0.07064579801517537,
+  "D": -0.16340056036133316
+ },
+ "referencias": {
+  "cresc": {
+   "tipo": "consenso",
+   "valor": 0.417,
+   "modo": "cagr",
+   "fonte": "Consenso CapIQ 13-12-2026 para o Y1 (LTM Set-27 = FY26 + 3/4 de FY27, NT$ 5.587 e 7.715 mM a ~32,5 TWD/USD): +41,7% em USD; o fade e o do base. LT growth do CapIQ (35,9%, n=3) nao e usavel a 10 anos."
+  },
+  "opex": {
+   "tipo": "facto",
+   "valor": 0.316,
+   "modo": "nivel_y10",
+   "fonte": "Cash opex ex-D&A medio FY22-FY25 (EBITDA 68,9/67,2/68,6/68,9%) — CapIQ As Presented Annual. Ancora estrutural dispensada (ver g15)."
+  },
+  "capex": {
+   "tipo": "facto",
+   "valor": 0.332,
+   "modo": "nivel_y10",
+   "fonte": "Capex bruto / receita FY24-FY25 (33,0% e 33,4%) — CapIQ e 20-F 2025. Antes dos subsidios (NT$76,3 mM em FY25)."
+  },
+  "tax": {
+   "tipo": "facto",
+   "valor": 0.175,
+   "modo": "nivel_y10",
+   "fonte": "Guidance FY26 de ETR 17-18% (CapIQ Guidance); ETR LTM 16,5%."
+  },
+  "nwc": {
+   "tipo": "facto",
+   "valor": 0.064,
+   "modo": "escalar",
+   "fonte": "(Clientes + inventarios - fornecedores) FY21->FY25: +NT$141 mM sobre +NT$2.222 mM de receita = 6,4%."
+  }
+ },
+ "g15": {
+  "ancora_dispensada": "PROPOSTA do Claude a 13-12-2026, POR CONFIRMAR pelo Hugo: o Comps do CapIQ nao tem nenhuma foundry de leading edge (so a UMC, nos maduros, e clientes/memoria/OSAT); Samsung Foundry e Intel Foundry nao reportam segmento comparavel. Driver terminal ancorado no facto proprio FY22-25."
+ },
+ "g20": {
+  "roic_marginal_hist": 0.49,
+  "rec_capex_hist": 0.49,
+  "fonte": "FY22->FY25: delta NOPAT NT$634 mM / (capex 3.178 - D&A 1.883) = 49%; delta receita 1.545 / capex 3.178 = 0,49 (CapIQ Annual)."
+ },
+ "g23": {
+  "base_margem": "GAAP",
+  "receita_8t": 259540.1,
+  "caixa_recorrente_8t": 0,
+  "embutido_opex": 0,
+  "fonte": "TSMC reporta so TIFRS, sem non-GAAP nem exclusoes; margens do base tiradas do GAAP."
+ },
+ "ficha": {
+  "perfil": [
+   "capex",
+   "ciclico"
+  ],
+  "devolucao_fcf_max": 99.8,
+  "divida_liquida_sobe": false,
+  "quarter": "Q3-26",
+  "proximo_report": "2027-01-14",
+  "decisao": "Esperar",
+  "invalidadores": "0 de 5 · 2 em vigilancia"
+ },
+ "leia_me": {
+  "fontes": [
+   [
+    "Financeiros anuais",
+    "CapIQ As Presented Annual, TWD (FY20-FY25). Financials/TSM_CapIQ_Financials_AsPresented_Annual.xls"
+   ],
+   [
+    "Financeiros trimestrais",
+    "CapIQ As Presented Quarterly, TWD (Q1-21 a Q3-26). ATENCAO G10: Q1-Q3 em milhares, Q4 em milhoes, e o cash flow e acumulado no ano."
+   ],
+   [
+    "Q3-26",
+    "_docs/2026-Q3_ER.pdf, 2026-Q3_FinancialStatements(_Condensed).pdf, 2026-Q3_Transcript.pdf, 2026-Q3_InvestorPres.pdf"
+   ],
+   [
+    "Consenso",
+    "CapIQ Estimates 13-12-2026: PT 2330.TW NT$3.417 (n=35); ADR $590,09 (n=20). FY26/27/28 receita NT$5.587/7.715/9.764 mM."
+   ],
+   [
+    "Preco",
+    "ADR NYSE:TSM fecho 11-12-2026 $330,97 (CapIQ e Alpha Vantage). 2330.TW NT$2.010; USD/TWD 33,044 -> premio do ADR +8,8%."
+   ],
+   [
+    "Cambio",
+    "USD/TWD 33,044 a 11-12-2026 (Alpha Vantage FX_DAILY) para o balanco; receita e EBIT LTM em USD reportados pela empresa (media ~31,6)."
+   ],
+   [
+    "Beta e CRP",
+    "Damodaran US Jan-2026 Semiconductor; ctryprem 05-01-2026 (Taiwan 0,78%, EUA 0,23%)."
+   ]
+  ],
+  "gates": [
+   [
+    "G17 Ancora externa",
+    "OK — preco 11-12-2026 posterior ao ultimo documento (receita de Novembro, 10-12-2026; FS do Q3 de 14-11)."
+   ],
+   [
+    "G18 Tie-out CapIQ vs filing",
+    "Divida = obrigacoes 770,3 + parte corrente 213,2 + emprestimos LP 48,1 + leases IFRS16 34,4 + dividendos a pagar 363,1 (NT$ mM, FS Q3-26). Capex = adicoes BRUTAS de PP&E (cash flow), antes de subsidios. D&A do cash flow. Shares 25.932 M diluidas = 5.186,4 M ADR. Ultimo periodo Q3-26 em todos os exports."
+   ],
+   [
+    "G10 Unidades CapIQ",
+    "DISPAROU — RESOLVIDO: o export trimestral mistura milhares (Q1-Q3) e milhoes (Q4) e o cash flow vem acumulado no ano. Series reconstruidas a partir dos releases."
+   ],
+   [
+    "G19 Custo de capital",
+    "Metodo C. Rf 4,93% (UST 10Y Treasury.gov a 11-12-2026). CRP 0,55% com data. Beta sector 1,50 (US, decisao do Hugo); regressao 5A 1,36 como sensibilidade."
+   ]
+  ],
+  "convencoes": [
+   [
+    "Moeda",
+    "USD por ADR. Activos e passivos em TWD convertidos ao spot de 11-12-2026."
+   ],
+   [
+    "Capex",
+    "Bruto, antes de subsidios governamentais (conservador; NT$172 mM de subsidios no LTM)."
+   ],
+   [
+    "D&A",
+    "Por classe: maquinaria 5 anos (75% do capex novo), edificios 15 anos (25%); carteira em 3 tranches calibradas ao run-rate do Q3-26."
+   ]
+  ]
+ },
+ "ancoras": {
+  "preco": "ADR fecho 11-12-2026.",
+  "shares": "25.932,4 M accoes / 5 = 5.186,4 M ADR (capital social NT$259.324 M a par 10).",
+  "divida": "Inclui dividendos a pagar (NT$363 mM): pertencem a accionistas registados, nao ao comprador de hoje.",
+  "caixa": "Caixa 3.621,9 + aplicacoes correntes 395,1 (NT$ mM).",
+  "nao_marketavel": "Investimentos LP NT$224,6 mM a 50%."
+ },
+ "passthrough": {},
+ "par_custo_capital": {
+  "metodo": "C",
+  "moeda": "USD",
+  "rf": 0.0488,
+  "rf_data": "2026-12-11",
+  "rf_fonte": "Treasury.gov, Daily Treasury Par Yield Curve, 10 Yr",
+  "erp": 0.05,
+  "erp_fonte": "Kroll US ERP 5,0% (reafirmado a 2-09-2026)",
+  "central_versao": "2026-10-30b"
+ },
+ "cenarios": {
+  "notas": {},
+  "g13": [
+   [
+    "Crescimento da receita",
+    "+3,0 / -3,0 pp",
+    268.6562,
+    192.1202,
+    null
+   ],
+   [
+    "Capex / receita",
+    "-5,0 / +5,0 pp",
+    258.5545,
+    194.6963,
+    null
+   ],
+   [
+    "WACC",
+    "-1,0 / +1,0 pp",
+    251.758,
+    206.1746,
+    null
+   ],
+   [
+    "Cash opex / receita",
+    "-3,0 / +3,0 pp",
+    244.3898,
+    208.861,
+    null
+   ],
+   [
+    "Taxa de imposto",
+    "-5,0 / +5,0 pp",
+    243.53,
+    209.7208,
+    null
+   ],
+   [
+    "g perpetuo",
+    "+1,0 / -1,0 pp",
+    238.3622,
+    217.0444,
+    null
+   ],
+   [
+    "NWC / delta receita",
+    "-2,0 / +4,0 pp",
+    227.7928,
+    224.2905,
+    null
+   ],
+   [
+    "Vida do capex novo",
+    "+2,7 / -1,8 anos",
+    223.2197,
+    229.175,
+    null
+   ]
+  ],
+  "stress": [
+   [
+    "STRESS TEST DE DOWNSIDE (aritmetico)",
+    null
+   ],
+   [
+    "Receita -5pp/ano, cash opex +4pp, capex +2pp, WACC +100bp",
+    null
+   ],
+   [
+    "Valor por accao",
+    134.5974
+   ],
+   [
+    "vs preco",
+    -0.593324
+   ],
+   [
+    "Receita Y10",
+    323434.1
+   ],
+   [
+    "Margem EBIT Y10",
+    0.342719
+   ]
+  ],
+  "discretos": [
+   [
+    "DIGESTAO 2028-29",
+    "CAGR 8.3%",
+    "EBITDA Y10 68.5%",
+    "31.0%",
+    165.0314,
+    "=E41/Inputs!$B$6-1",
+    "=E41/Inputs!$B$7-1",
+    0.4326,
+    0.25
+   ],
+   [
+    "CICLO NORMALIZA",
+    "CAGR 12.5%",
+    "EBITDA Y10 68.5%",
+    "31.0%",
+    226.6254,
+    "=E42/Inputs!$B$6-1",
+    "=E42/Inputs!$B$7-1",
+    0.4508,
+    0.5
+   ],
+   [
+    "O CICLO PAGA (CONSENSO)",
+    "CAGR 14.8%",
+    "EBITDA Y10 71.0%",
+    "28.0%",
+    298.9407,
+    "=E43/Inputs!$B$6-1",
+    "=E43/Inputs!$B$7-1",
+    0.4713,
+    0.25
+   ],
+   [
+    "PONDERADO",
+    null,
+    null,
+    null,
+    "=SUMPRODUCT(E41:E43,I41:I43)",
+    "=E44/Inputs!$B$6-1",
+    "=E44/Inputs!$B$7-1",
+    null,
+    "=SUM(I41:I43)"
+   ]
+  ],
+  "bandas": [
+   [
+    "1a tranche — ponderado @req",
+    223.6737,
+    "Escada do 07_cenarios.py (analise.py)"
+   ],
+   [
+    "2a tranche — base @req",
+    221.0975,
+    "Ao required return"
+   ],
+   [
+    "Posicao cheia — base com o driver dominante adverso @req",
+    189.9808,
+    "Shift {'shift_capex': 0.05} ao required"
+   ],
+   [
+    "Peso maximo da posicao",
+    0.036793,
+    "2% da carteira / perda no Digestao 2028-29 @WACC+1pp"
+   ]
+  ]
+ },
+ "resultados": {
+  "ticker": "TSM",
+  "metodo": "FCFF",
+  "data": "2026-12-11",
+  "preco": 330.97,
+  "moeda": "USD",
+  "fv": 226.6254,
+  "upside": -0.315269,
+  "wacc": 0.128886,
+  "required": 0.1314,
+  "irr_implicita": 0.09748219506815073,
+  "cagr_exigido": 0.1963870024119969,
+  "par": {
+   "metodo": "C",
+   "rf": 0.0488,
+   "erp": 0.05,
+   "erp_fonte": "Kroll US ERP 5,0% (reafirmado a 2-09-2026) — custo_capital.json versao 2026-10-30b"
+  },
+  "decisao": "Esperar",
+  "proximo_report": "2027-01-14",
+  "quarter": "Q3-26",
+  "invalidadores": "0 de 5 · 2 em vigilancia",
+  "g23": "OK",
+  "cenarios": {
+   "Digestao 2028-29": 165.0314,
+   "Ciclo normaliza": 226.6254,
+   "O ciclo paga (consenso)": 298.9407
+  },
+  "base_nome": "Ciclo normaliza",
+  "ponderado": 229.3057,
+  "irr_esperada": 0.09843934627994896,
+  "t1": 223.6737,
+  "t2": 221.0975,
+  "cheia": 189.9808,
+  "peso_max": 0.0367932532423152,
+  "bear": 165.0314,
+  "bull": 298.9407,
+  "irr": 9.75,
+  "perfil": [
+   "capex",
+   "ciclico"
+  ],
+  "devolucao_fcf_max": 99.8,
+  "divida_liquida_sobe": false,
+  "plugin": "2.0"
+ },
+ "resultados_guardados": [
+  [
+   "RESULTADOS GUARDADOS DOS GOAL SEEKS",
+   null
+  ],
+  [
+   "Calculados pelo 01 (analise.py) sobre o cenario base. Recalculados a cada build.",
+   null
+  ],
+  [
+   "Motor A @330.97",
+   0.09748219506815073
+  ],
+  [
+   "Motor B — CAGR 10a exigido ao required",
+   0.1963870024119969
+  ]
+ ]
+}

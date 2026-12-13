@@ -1,0 +1,814 @@
+{
+ "ticker": "AVGO",
+ "titulo": "Broadcom Inc. (NasdaqGS:AVGO) — DCF e Reverse DCF",
+ "subtitulo": "Camada 3. Ficha nova v6 de 13-12-2026 (template v6, perfis software + ciclico). Base FY26 (ano até 01-11-2026; ER de 09-12-2026). Preço de fecho 11-12-2026. Pipeline v2.2.",
+ "switches": {
+  "cadeia": "cash_opex",
+  "da_modo": "classes",
+  "motores": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "mercado": {
+  "data": "2026-12-11",
+  "preco": 350.8,
+  "preco_memo": 316.37,
+  "shares": 4882,
+  "divida": 58827,
+  "caixa": 28624,
+  "nao_marketavel": 0,
+  "pct_ponte": 1.0,
+  "minoritarios": 2000,
+  "pt_consenso": 503.98,
+  "moeda": "USD"
+ },
+ "wacc": {
+  "rf": 0.0488,
+  "erp": 0.05,
+  "beta_unlev": 1.5046,
+  "kd": 0.055,
+  "tax_wacc": 0.16,
+  "wacc_override": 0,
+  "required": 0.133544,
+  "crp": 0.0,
+  "rf_metodo": "C",
+  "erp_fonte": "Kroll Recommended U.S. ERP 5,0% (2-09-2026). Regra da carteira (Hugo, 30-10-2026).",
+  "crp_fonte": "n/a — CRP 0: sede e cotação nos EUA; receita faturada na Ásia é de fabricantes por conta de clientes globais",
+  "beta_fonte": "Damodaran US Jan-2026, Semiconductor (N=66), unlevered corrigido de caixa 1,5046 (média 2022-26: 1,42). Regra de 27-11-2026: sector ambíguo (70% semis / 30% software) -> governa o mais conservador. Sensibilidades: bottom-up 70/30 = 1,43; Software (System & Application) 1,248. Regressão CapIQ 5 anos (Comps 13-12-2026): 1,50 levered.",
+  "rf_fonte": "Treasury.gov Daily Treasury Par Yield Curve, 10 Yr 4,88% a 11-12-2026 (lido por WebFetch; o custo_capital.py não chega ao Treasury.gov desta sessão — proxy)"
+ },
+ "tv_activo": {
+  "g": 0.025,
+  "midyear": 1,
+  "ppe": 3908,
+  "vida_carteira": 5,
+  "vida_capex": 5,
+  "nwc": 0.2,
+  "meio_ano": 1,
+  "classes": [
+   {
+    "nome": "Equipamento, laboratórios e TI",
+    "peso": 0.85,
+    "vida": 5
+   },
+   {
+    "nome": "Edifícios e terreno",
+    "peso": 0.15,
+    "vida": 30
+   }
+  ],
+  "carteira": [
+   {
+    "nome": "Equipamento (recente)",
+    "valor": 2300,
+    "vida": 4
+   },
+   {
+    "nome": "Equipamento (antigo)",
+    "valor": 600,
+    "vida": 2
+   },
+   {
+    "nome": "Edifícios e terreno",
+    "valor": 1008,
+    "vida": 25
+   }
+  ]
+ },
+ "drivers": {
+  "ano": [
+   "Y1",
+   "Y2",
+   "Y3",
+   "Y4",
+   "Y5",
+   "Y6",
+   "Y7",
+   "Y8",
+   "Y9",
+   "Y10"
+  ],
+  "cresc": [
+   0.66,
+   0.45,
+   0.12,
+   -0.08,
+   0.04,
+   0.07,
+   0.06,
+   0.05,
+   0.04,
+   0.035
+  ],
+  "opex": [
+   0.392,
+   0.395,
+   0.4,
+   0.425,
+   0.425,
+   0.42,
+   0.42,
+   0.42,
+   0.42,
+   0.42
+  ],
+  "capex": [
+   0.025,
+   0.022,
+   0.018,
+   0.016,
+   0.015,
+   0.015,
+   0.015,
+   0.015,
+   0.015,
+   0.015
+  ],
+  "tax": [
+   0.16,
+   0.16,
+   0.16,
+   0.17,
+   0.17,
+   0.18,
+   0.18,
+   0.18,
+   0.18,
+   0.18
+  ]
+ },
+ "base": {
+  "receita_ltm": 106531,
+  "ebit_ltm": 62690,
+  "label_base": "FY26 (Nov-26)"
+ },
+ "tabela_wacc_g": {
+  "linhas": [
+   0.1035,
+   0.1135,
+   0.1235,
+   0.1335,
+   0.1435,
+   0.1535
+  ],
+  "colunas": [
+   0.015,
+   0.02,
+   0.025,
+   0.03,
+   0.035
+  ]
+ },
+ "grelha": {
+  "eixo_linhas": [
+   -0.01,
+   -0.005,
+   0,
+   0.005,
+   0.01
+  ],
+  "eixo_colunas": [
+   -0.04,
+   -0.02,
+   0,
+   0.02,
+   0.04
+  ]
+ },
+ "referencias": {
+  "cresc": {
+   "tipo": "consenso",
+   "valor": 0.682,
+   "modo": "cagr",
+   "fonte": "Consenso CapIQ 13-12-2026: receita FY27E $179,2 mM (+68,2%, n=36); FY28E $280,1 mM (+56,3%, n=47); FY29E $366,0 mM (+30,7%, n=15). Guidance: IA FY27 $125 mM; Q1 $38,7 mM"
+  },
+  "opex": {
+   "tipo": "ancora",
+   "valor": 0.4825,
+   "modo": "nivel_y10",
+   "fonte": "Comps CapIQ 13-12-2026, subconjunto de desenho/analógicos (NVDA 67,2; ADI 51,9; TXN 51,6; MRVL 30,0; QCOM 24,6; AMD 24,5; LSCC 19,6): quartil superior da margem EBITDA LTM 51,75% -> cash opex 48,25%. Fora: MU (memória em pico, 81,7%), TSM (fundição, EBITDA inflado pelo D&A, 72,8%) e INTC (reestruturação). Export só com LTM (sem mediana a 5 anos)."
+  },
+  "capex": {
+   "tipo": "facto",
+   "valor": 0.0128,
+   "modo": "nivel_y10",
+   "fonte": "Média FY22-FY26 do capex de caixa (1,28/1,26/1,06/0,98/1,84%); sem finance leases materiais"
+  },
+  "tax": {
+   "tipo": "facto",
+   "valor": 0.16,
+   "modo": "nivel_y10",
+   "fonte": "Guidance FY27: taxa non-GAAP 16% (call de 09-12-2026)"
+  },
+  "nwc": {
+   "tipo": "facto",
+   "valor": 0.2,
+   "modo": "escalar",
+   "fonte": "Média FY22, FY23, FY25 e FY26 de (clientes + inventário + fornecedores) / Δreceita: 27,4 / -1,9 / 27,2 / 27,5% = 20,0%. FY24 fora (VMware)"
+  }
+ },
+ "cenarios_nomeados": {
+  "Encomendas entregues, depois digestão": {
+   "prob": 0.5,
+   "base": true
+  },
+  "Cinco laboratórios, consenso cumprido": {
+   "prob": 0.25,
+   "cresc": [
+    0.68,
+    0.56,
+    0.3,
+    0.15,
+    0.08,
+    0.07,
+    0.06,
+    0.05,
+    0.045,
+    0.04
+   ],
+   "opex": [
+    0.388,
+    0.388,
+    0.39,
+    0.395,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "Os clientes não pagam o ciclo": {
+   "prob": 0.25,
+   "cresc": [
+    0.62,
+    0.15,
+    -0.2,
+    -0.15,
+    0.03,
+    0.05,
+    0.05,
+    0.04,
+    0.035,
+    0.03
+   ],
+   "opex": [
+    0.395,
+    0.41,
+    0.45,
+    0.48,
+    0.47,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46
+   ]
+  }
+ },
+ "cenarios_cheia": {
+  "shift_cresc": -0.04
+ },
+ "escada": {
+  "probabilidades": {
+   "bull": 0.25,
+   "base": 0.5,
+   "bear": 0.25
+  },
+  "perda_max_carteira": 0.02,
+  "cenarios": {
+   "bull": {
+    "shift_cresc": 0.03,
+    "shift_opex": -0.02
+   },
+   "bear": {
+    "shift_cresc": -0.04,
+    "shift_opex": 0.03
+   },
+   "bear_eixo_unico": {
+    "shift_cresc": -0.04
+   },
+   "bear_conjunto": {
+    "shift_cresc": -0.06,
+    "shift_opex": 0.05,
+    "shift_taxa": 0.015
+   }
+  }
+ },
+ "bandas_g13": {
+  "cresc": [
+   "Crescimento da receita",
+   0.04,
+   -0.04,
+   "driver"
+  ],
+  "wacc": [
+   "WACC",
+   -0.01,
+   0.01,
+   "taxa"
+  ],
+  "g": [
+   "g perpetuo",
+   0.005,
+   -0.005,
+   "taxa"
+  ],
+  "opex": [
+   "Cash opex / receita",
+   -0.03,
+   0.03,
+   "driver"
+  ],
+  "tax": [
+   "Taxa de imposto",
+   -0.03,
+   0.03,
+   "driver"
+  ],
+  "capex": [
+   "Capex / receita",
+   -0.005,
+   0.015,
+   "driver"
+  ],
+  "nwc": [
+   "NWC / delta receita",
+   -0.1,
+   0.1,
+   "escalar"
+  ],
+  "vida_capex": [
+   "Vida do capex novo",
+   1.0,
+   -1.0,
+   "escalar"
+  ]
+ },
+ "reverse": {
+  "preco_pre": {
+   "preco": 316.37,
+   "data": "2026-12-09"
+  }
+ },
+ "g23": {
+  "base_margem": "gaap",
+  "receita_8t": 170418,
+  "caixa_recorrente_8t": 1036,
+  "embutido_opex": 0.006,
+  "fonte": "Q1-25..Q4-26: restructuring and other (FY25 667 + FY26 380, ~0,6% da receita) e custos de aquisição (FY25 216 + FY26 2) — excluídos do non-GAAP mas de caixa e recorrentes desde a VMware. Margens do base tiradas da série GAAP-ex-amortização: já estão dentro. Fora: amortização de intangíveis adquiridos (não caixa)."
+ },
+ "ficha": {
+  "perfil": [
+   "software",
+   "ciclico"
+  ],
+  "decisao": "esperar",
+  "quarter": "Q4-26 (FY26)",
+  "proximo_report": "2027-03-04",
+  "invalidadores": "0 de 6 disparados (2 em vigilância)",
+  "devolucao_fcf_max": 114,
+  "divida_liquida_sobe": true
+ },
+ "par_custo_capital": {
+  "metodo": "C",
+  "moeda": "USD",
+  "rf": 0.0488,
+  "rf_data": "2026-12-11",
+  "rf_fonte": "Treasury.gov Daily Par Yield Curve 10 Yr (WebFetch 13-12-2026)",
+  "erp": 0.05,
+  "erp_fonte": "Kroll US ERP 5,0% (reafirmado a 2-09-2026)",
+  "central_versao": "2026-10-30b"
+ },
+ "historico": {
+  "fonte": "CapIQ Annual As Presented (FY21-FY25) e ER do Q4-26 (FY26); preço = fecho no último dia útil do ano fiscal (CapIQ Charting). EBITDA = EBIT GAAP + amortização de adquiridos + depreciação (SBC dentro). FCF = CFO - capex.",
+  "linhas": [
+   {
+    "periodo": "FY21",
+    "preco": 53.17,
+    "receita": 27450,
+    "ebitda": 14461,
+    "lucro": 6736,
+    "fcf": 13321
+   },
+   {
+    "periodo": "FY22",
+    "preco": 47.29,
+    "receita": 33203,
+    "ebitda": 19113,
+    "lucro": 11495,
+    "fcf": 16312
+   },
+   {
+    "periodo": "FY23",
+    "preco": 83.84,
+    "receita": 35819,
+    "ebitda": 19956,
+    "lucro": 14082,
+    "fcf": 17633
+   },
+   {
+    "periodo": "FY24",
+    "preco": 168.92,
+    "receita": 51574,
+    "ebitda": 23323,
+    "lucro": 5895,
+    "fcf": 19414
+   },
+   {
+    "periodo": "FY25",
+    "preco": 369.63,
+    "receita": 63887,
+    "ebitda": 34120,
+    "lucro": 23126,
+    "fcf": 26914
+   },
+   {
+    "periodo": "FY26",
+    "preco": 326.08,
+    "receita": 106531,
+    "ebitda": 63359,
+    "lucro": 45466,
+    "fcf": 45281
+   }
+  ]
+ },
+ "ancoras": {
+  "data": "Fecho de 11-12-2026 (sexta). ER do Q4-26 publicado a 09-12-2026 após o fecho -> G17 OK.",
+  "preco": "Fecho NasdaqGS 11-12-2026 $350,80 (CapIQ Charting/Key Stats). 52 semanas (fechos): $291,53 (05-11-2026) a $481,57 (02-06-2026). Fecho antes do ER (09-12): $316,37.",
+  "preco_memo": "Fecho de 09-12-2026, véspera da reacção ao ER. Só referência.",
+  "shares": "GAAP diluted weighted Q4-26 = 4.882 M (ER). Básicas 4.773,6 M (CapIQ). Non-GAAP diluted guiado para o Q1 ~4.930 M (exclui SBC futuro). Usado o GAAP diluted (G2).",
+  "divida": "Principal das senior notes + term loans: 61.079 (10-Q Q3, nota 6) - 2.252 reembolsados no Q4 = 58.827 (call: $58,8 mM, cupão médio 4%, 7,3 anos). Valor contabilístico 57.223. Sem finance leases materiais; operating leases fora (custo dentro do EBIT).",
+  "caixa": "Cash and cash equivalents 01-11-2026: 28.624 (ER).",
+  "nao_marketavel": "0. Investimentos estratégicos não divulgados à parte no ER (dentro de other LT assets 9.720). Notas convertíveis de cliente até $42 mM (10-Q Q3): nenhuma emitida a 02-08-2026.",
+  "pct_ponte": "100%.",
+  "minoritarios": "USADO COMO PASSIVO CONTINGENTE: perda esperada dos backstops de valor residual (AI XPV) ~2.000 = exposição prevista no fim do FY27 ~$50 mM (call 09-12) x PD 10% x LGD 40%. Máximos não descontados: $29 mM (10-Q Q3, limiar 85%) + $43 mM (8-K 27-10-2026, limiar 72,5%). Stress na ficha §6.",
+  "rf": "UST 10Y 4,88% fecho 11-12-2026 (comité 13-12; confirmar Treasury.gov par yield no PC).",
+  "erp": "Kroll 5,0% (central custo_capital.json 2026-10-30b).",
+  "beta_unlev": "Damodaran US Jan-2026 Semiconductor 1,5046 (governa, mais conservador). Software 1,248 e bottom-up 1,43 como sensibilidade.",
+  "kd": "5,5%: cupão médio 4,0% (call) é histórico; custo marginal ~ UST 10Y + ~60 bp (rating BBB+/A-). Peso da dívida ~3%: irrelevante para o WACC.",
+  "tax_wacc": "16% — taxa non-GAAP guiada para o FY27.",
+  "g": "2,5% (≤ PIB nominal de longo prazo).",
+  "ppe": "PP&E líquido 01-11-2026: 3.908 (ER).",
+  "nwc": "20% da variação da receita — média das linhas de clientes, inventário e fornecedores (FY22, FY23, FY25, FY26)."
+ },
+ "leia_me": {
+  "fontes": [
+   [
+    "Filings",
+    "_docs/2026-Q4_ER.pdf (09-12-2026), 2026-Q3_10Q.pdf (10-09-2026), 2025-FY_10K.pdf; 8-K de 27-10-2026 (backstop de $43 mM, SEC EDGAR)."
+   ],
+   [
+    "CapIQ",
+    "Financials/AVGO_CapIQ_Financials_Quarterly.xls (As Presented, Q2-22 a Q4-26), _Annual.xls (FY21-FY26 + consenso), _Estimates.xls, _Comps.xls (13-12-2026), _Charting (preço e TEV/EBITDA, 10 anos)."
+   ],
+   [
+    "Call Q4-26",
+    "Transcript de 09-12-2026 (Benzinga): IA FY27 $125 mM, Q1 margem bruta ~71%, taxa 16%, backstops ~$50 mM no fim do FY27."
+   ],
+   [
+    "Preço",
+    "$350,80 fecho 11-12-2026."
+   ],
+   [
+    "Taxas",
+    "UST 10Y 4,88% (11-12); ERP Kroll 5,0%; beta Damodaran US Jan-2026."
+   ],
+   [
+    "NAO DISPONIVEL",
+    "10-K FY26 (por sair); backlog/RPO do Q4 (não divulgado no call); regressão CapIQ própria além do 5Y beta dos Comps; short interest."
+   ]
+  ],
+  "gates": [
+   [
+    "G1 bases misturadas",
+    "OK. Série GAAP ex-amortização de adquiridos; consenso CapIQ EBIT é non-GAAP (ex-SBC) — comparado só com ajuste de SBC (~5% da receita)."
+   ],
+   [
+    "G2 share count",
+    "ACEITE. 4.882 M GAAP diluted Q4-26; básicas 4.774; non-GAAP 4.930. Mesmo número no market cap e no valor por acção."
+   ],
+   [
+    "G3 splits",
+    "OK. Split 10:1 a 15-07-2024; CapIQ ajustado retroactivamente."
+   ],
+   [
+    "G4 activos no EV",
+    "OK. Sem investimentos líquidos fora da caixa; nao_marketavel = 0."
+   ],
+   [
+    "G5 amort. intangiveis",
+    "RESOLVIDO. Amortização de adquiridos (7.948 no FY26) fora do EBIT do modelo e do D&A; o EBIT-base é GAAP + amortização de adquiridos = 62.690."
+   ],
+   [
+    "G6 reclassificados",
+    "ATENCAO. Segmentos FY25 marcados Reclassified no CapIQ; não usados no modelo."
+   ],
+   [
+    "G7 LTM vs FY",
+    "OK. Base = FY26 completo."
+   ],
+   [
+    "G8 PDF legivel",
+    "OK. ER, 10-Q e 10-K com texto extraível."
+   ],
+   [
+    "G9 NWC",
+    "RESOLVIDO. Linhas reportadas: 20% da Δreceita; a linha agregada do CapIQ inclui impostos de longo prazo."
+   ],
+   [
+    "G10 template",
+    "OK. As Presented para a empresa; Standard só nos Comps."
+   ],
+   [
+    "G11 coluna homologa",
+    "OK. Q4-26 vs Q4-25."
+   ],
+   [
+    "G13 drivers",
+    "Corrido pelo 01/analise.py com bandas definidas antes (cresc ±4 pp, opex ±3 pp)."
+   ],
+   [
+    "G15 reversao",
+    "Ver relatorio. Ancora do opex terminal: Comps (subconjunto de desenho/analógicos, LTM)."
+   ],
+   [
+    "G17 Ancora externa",
+    "OK. Preço de 11-12-2026 posterior ao ER de 09-12-2026 (último documento em _docs). Exports CapIQ de 13-12 cobrem o Q4-26 (Press Release)."
+   ],
+   [
+    "G18 Tie-out CapIQ vs filing",
+    "Dívida: principal 58.827 (filing) vs CapIQ 57.223 (contabilístico) -> usado o principal. Capex: caixa 1.958 = CapIQ; sem finance leases. D&A: depreciação 669; amortização de ROU fica no opex. Shares: 4.882. Último período: FY26 (ER)."
+   ],
+   [
+    "G19 custo de capital",
+    "Método C: UST 10Y 4,88% + ERP Kroll 5,0%; beta Semiconductor 1,5046 (mais conservador)."
+   ],
+   [
+    "G20 capex-crescimento",
+    "Não aplicável como ciclo de capex (capex 1,8% da receita)."
+   ],
+   [
+    "G22 cambial",
+    "n/a (USD)."
+   ],
+   [
+    "G23 exclusoes recorrentes",
+    "Declarado no config: ~0,6% da receita, já dentro da margem GAAP."
+   ]
+  ],
+  "convencoes": [
+   [
+    "Unidades",
+    "Milhões de USD, excepto por acção e percentagens."
+   ],
+   [
+    "SBC",
+    "CUSTO REAL dentro do EBIT (no cash opex). Sem add-back. Share count constante."
+   ],
+   [
+    "Cadeia",
+    "cash_opex: custo total de caixa ex-D&A, SBC e reestruturação dentro. A amortização de intangíveis adquiridos (VMware, CA, Symantec) fica fora do EBIT e do D&A (não caixa; o benefício fiscal dela não é modelado — conservador ~0,5% do valor)."
+   ],
+   [
+    "FCFF",
+    "Receita x (1 - cash opex) - D&A = EBIT; x (1-t) + D&A - capex - NWC."
+   ],
+   [
+    "Contingencias",
+    "Campo 'minoritarios' usado para a perda esperada dos backstops de valor residual (AI XPV): 2.000."
+   ],
+   [
+    "Grelha",
+    "A grelha viva da folha Cenarios cruza capex (linhas) x crescimento (colunas) — o 2.o driver do G13 é o cash opex; a grelha margem x crescimento está na ficha (analise.reverse)."
+   ]
+  ]
+ },
+ "cenarios": {
+  "notas": {},
+  "g13": [
+   [
+    "Crescimento da receita",
+    "+4,0 / -4,0 pp",
+    326.4466,
+    200.9066,
+    null
+   ],
+   [
+    "WACC",
+    "-1,0 / +1,0 pp",
+    285.6569,
+    230.8637,
+    null
+   ],
+   [
+    "Cash opex / receita",
+    "-3,0 / +3,0 pp",
+    269.7935,
+    241.1118,
+    null
+   ],
+   [
+    "Taxa de imposto",
+    "-3,0 / +3,0 pp",
+    265.4017,
+    245.5035,
+    null
+   ],
+   [
+    "g perpetuo",
+    "+0,5 / -0,5 pp",
+    262.0833,
+    249.4623,
+    null
+   ],
+   [
+    "Capex / receita",
+    "-0,5 / +1,5 pp",
+    258.0098,
+    247.7811,
+    null
+   ],
+   [
+    "NWC / delta receita",
+    "-10,0 / +10,0 pp",
+    259.996,
+    250.9092,
+    null
+   ],
+   [
+    "Vida do capex novo",
+    "+1,0 / -1,0 anos",
+    255.3972,
+    255.5143,
+    null
+   ]
+  ],
+  "stress": [
+   [
+    "STRESS TEST DE DOWNSIDE (aritmetico)",
+    null
+   ],
+   [
+    "Receita -5pp/ano, cash opex +4pp, capex +2pp, WACC +100bp",
+    null
+   ],
+   [
+    "Valor por accao",
+    153.0599
+   ],
+   [
+    "vs preco",
+    -0.563683
+   ],
+   [
+    "Receita Y10",
+    222311.1
+   ],
+   [
+    "Margem EBIT Y10",
+    0.50782
+   ]
+  ],
+  "discretos": [
+   [
+    "OS CLIENTES NÃO PAGAM O CICLO",
+    "CAGR 4.8%",
+    "EBITDA Y10 54.0%",
+    "1.5%",
+    129.4565,
+    "=E41/Inputs!$B$6-1",
+    "=E41/Inputs!$B$7-1",
+    0.3733,
+    0.25
+   ],
+   [
+    "ENCOMENDAS ENTREGUES, DEPOIS DIGESTÃO",
+    "CAGR 12.7%",
+    "EBITDA Y10 58.0%",
+    "1.5%",
+    255.4526,
+    "=E42/Inputs!$B$6-1",
+    "=E42/Inputs!$B$7-1",
+    0.4319,
+    0.5
+   ],
+   [
+    "CINCO LABORATÓRIOS, CONSENSO CUMPRIDO",
+    "CAGR 18.5%",
+    "EBITDA Y10 60.0%",
+    "1.5%",
+    406.0522,
+    "=E43/Inputs!$B$6-1",
+    "=E43/Inputs!$B$7-1",
+    0.4696,
+    0.25
+   ],
+   [
+    "PONDERADO",
+    null,
+    null,
+    null,
+    "=SUMPRODUCT(E41:E43,I41:I43)",
+    "=E44/Inputs!$B$6-1",
+    "=E44/Inputs!$B$7-1",
+    null,
+    "=SUM(I41:I43)"
+   ]
+  ],
+  "bandas": [
+   [
+    "1a tranche — ponderado @req",
+    236.1077,
+    "Escada do 07_cenarios.py (analise.py)"
+   ],
+   [
+    "2a tranche — base @req",
+    230.8635,
+    "Ao required return"
+   ],
+   [
+    "Posicao cheia — base com o driver dominante adverso @req",
+    182.9757,
+    "Shift {'shift_cresc': -0.04} ao required"
+   ],
+   [
+    "Peso maximo da posicao",
+    0.030161,
+    "2% da carteira / perda no Os clientes não pagam o ciclo @WACC+1pp"
+   ]
+  ]
+ },
+ "seeds": {
+  "A": 0.09767845047148879,
+  "B": 0.06984294789726844,
+  "D": -0.1864311804296449
+ },
+ "resultados": {
+  "ticker": "AVGO",
+  "metodo": "FCFF",
+  "data": "2026-12-11",
+  "preco": 350.8,
+  "moeda": "USD",
+  "fv": 255.4526,
+  "upside": -0.2718,
+  "wacc": 0.123544,
+  "required": 0.133544,
+  "irr_implicita": 0.09767845047148879,
+  "cagr_exigido": 0.19776195396989582,
+  "par": {
+   "metodo": "C",
+   "rf": 0.0488,
+   "erp": 0.05,
+   "erp_fonte": "Kroll Recommended U.S. ERP 5,0% (2-09-2026). Regra da carteira (Hugo, 30-10-2026)."
+  },
+  "decisao": "esperar",
+  "proximo_report": "2027-03-04",
+  "quarter": "Q4-26 (FY26)",
+  "invalidadores": "0 de 6 disparados (2 em vigilância)",
+  "g23": "OK",
+  "cenarios": {
+   "Os clientes não pagam o ciclo": 129.4565,
+   "Encomendas entregues, depois digestão": 255.4526,
+   "Cinco laboratórios, consenso cumprido": 406.0522
+  },
+  "base_nome": "Encomendas entregues, depois digestão",
+  "ponderado": 261.6035,
+  "irr_esperada": 0.0996052763236221,
+  "t1": 236.1077,
+  "t2": 230.8635,
+  "cheia": 182.9757,
+  "peso_max": 0.030161060900143394,
+  "bear": 129.4565,
+  "bull": 406.0522,
+  "irr": 9.77,
+  "perfil": [
+   "software",
+   "ciclico"
+  ],
+  "devolucao_fcf_max": 114,
+  "divida_liquida_sobe": true,
+  "plugin": "2.0"
+ },
+ "resultados_guardados": [
+  [
+   "RESULTADOS GUARDADOS DOS GOAL SEEKS",
+   null
+  ],
+  [
+   "Calculados pelo 01 (analise.py) sobre o cenario base. Recalculados a cada build.",
+   null
+  ],
+  [
+   "Motor A @350.8",
+   0.09767845047148879
+  ],
+  [
+   "Motor B — CAGR 10a exigido ao required",
+   0.19776195396989582
+  ]
+ ]
+}
