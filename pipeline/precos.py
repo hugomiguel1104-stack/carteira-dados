@@ -8,12 +8,14 @@ Um simbolo que falha mantem a ultima copia boa e fica marcado como 'velho'.
 
 Uso: python pipeline/precos.py <raw> <out>
 """
-import sys, time, datetime as dt
+import os, sys, time, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 from comum import cfg, get, guardar, ler, mark, rd, AGORA
 
 RAW, OUT = sys.argv[1], sys.argv[2]
+# run a meio da sessao (tarefa das 16:00): mantem a vela aberta de futuros, cambio e cripto e marca-a como intradia
+INTRADIA = os.environ.get('INTRADIA') == '1'
 
 
 def serie(sim):
@@ -35,11 +37,23 @@ def serie(sim):
             pts[-1] = (d, px)
     # futuros, cambio e cripto negoceiam quase 24 h: a vela do dia so fecha as 22:00 UTC (24:00 na cripto).
     # Como o Actions corre de madrugada, a ultima vela e quase sempre do dia novo, ainda a meio: descarta-a.
+    agora = dt.datetime.now(dt.timezone.utc)
+    meta = dict(meta, _intradia=False)
     if pts and vela_24h(sim):
-        agora = dt.datetime.now(dt.timezone.utc)
         fecha = 24 if sim.endswith(('-USD', '-EUR')) else 22
-        while pts and agora < dt.datetime.fromisoformat(pts[-1][0]).replace(tzinfo=dt.timezone.utc) + dt.timedelta(hours=fecha):
-            pts.pop()
+        aberta = lambda: agora < dt.datetime.fromisoformat(pts[-1][0]).replace(tzinfo=dt.timezone.utc) + dt.timedelta(hours=fecha)
+        if INTRADIA:
+            meta['_intradia'] = bool(pts) and aberta()
+        else:
+            while pts and aberta():
+                pts.pop()
+    elif pts and tt:
+        # bolsas com horario: a ultima vela esta aberta se a sessao em curso ainda nao fechou
+        reg = ((meta.get('currentTradingPeriod') or {}).get('regular') or {})
+        ini, fim = reg.get('start'), reg.get('end')
+        if ini and fim and ini <= agora.timestamp() < fim and \
+                dt.datetime.fromtimestamp(tt, dt.timezone.utc).date().isoformat() == pts[-1][0]:
+            meta['_intradia'] = True
     return pts, meta
 
 
@@ -78,6 +92,8 @@ def metricas(pts, meta):
         'ath': rd(c[i_ath]), 'ath_data': d[i_ath], 'dd_ath': rd(ult / c[i_ath] - 1, 5),
         'max52': rd(max(j52)), 'min52': rd(min(j52)),
         'rsi14': rsi(c[-300:]),
+        'intradia': bool(meta.get('_intradia')),
+        'hora': dt.datetime.fromtimestamp(meta['regularMarketTime'], dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ') if meta.get('regularMarketTime') else None,
     }
 
 
@@ -124,9 +140,11 @@ def main():
     with ThreadPoolExecutor(6) as ex:
         linhas = [x for x in ex.map(um, pedidos) if x]
     frescos = sum(1 for x in linhas if not x.get('velho'))
-    guardar(OUT, 'precos.json', {'lido': AGORA, 'linhas': linhas})
-    mark(RAW, 'precos', frescos >= 0.9 * len(pedidos), f'{frescos} de {len(pedidos)} simbolos lidos')
-    print('precos:', frescos, 'de', len(pedidos))
+    abertos = sum(1 for x in linhas if x.get('intradia') and not x.get('velho'))
+    guardar(OUT, 'precos.json', {'lido': AGORA, 'intradia': abertos, 'linhas': linhas})
+    mark(RAW, 'precos', frescos >= 0.9 * len(pedidos),
+         f'{frescos} de {len(pedidos)} simbolos lidos' + (f'; {abertos} com a sessao aberta' if abertos else ''))
+    print('precos:', frescos, 'de', len(pedidos), '| intradia:', abertos)
 
 
 if __name__ == '__main__':

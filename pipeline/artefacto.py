@@ -41,7 +41,7 @@ def doc_id(s):
 docs = {}
 cfg = lambda n: json.load(open(os.path.join(RAIZ, 'cfg', n), encoding='utf-8'))
 precos = ler('precos.json', {}) or {}
-docs['meta'] = {'lido': precos.get('lido'), 'estado': ler('estado.json', {}), 'uni': cfg('universo.json')['empresas'],
+docs['meta'] = {'lido': precos.get('lido'), 'intradia': precos.get('intradia', 0), 'modo': os.environ.get('MODO'), 'estado': ler('estado.json', {}), 'uni': cfg('universo.json')['empresas'],
                 'mercado': cfg('mercado.json')}
 docs['cal'] = ler('calendario.json', {}) or {}
 econ = ler('mk_econ.json', []) or []
@@ -106,6 +106,7 @@ json.dump(lotes, open(os.path.join(DEST, 'lotes.json'), 'w'), indent=1)
 # manifesto: só ids, para a tarefa montar as escritas sem correr código (corre no GitHub Actions)
 import datetime as _dt
 json.dump({'feito': _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'docs': len(final),
+           'modo': os.environ.get('MODO'), 'intradia': precos.get('intradia', 0),
            'lotes': [[w['doc_id'] for w in l] for l in lotes]}, open(os.path.join(DEST, 'manifesto.json'), 'w'), indent=1)
 if ANT and ANT != GEN:
     ids = [w['doc_id'] for l in lotes for w in l]

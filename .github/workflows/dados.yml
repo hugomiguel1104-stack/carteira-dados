@@ -1,9 +1,10 @@
 name: dados
 # Recolhe precos, historico SEC, calendario, macro e fichas, e guarda o resultado no ramo "data".
-# A tarefa do Claude das 22:58 (Lisboa) le esse ramo e atualiza o artefacto Carteira Hugo e Je.
+# Disparo: as tarefas agendadas do Claude chamam workflow_dispatch e esperam pelo fim (o cron do GitHub
+# chegava com 4 a 14 h de atraso). 07:15 Lisboa: modo tudo, so fechos. 16:00 Lisboa: modo precos com
+# intradia=1 (sessao aberta, itens marcados com intradia). O cron de sabado fica como rede de seguranca.
 on:
   schedule:
-    - cron: '20 21 * * 1-5'   # depois do fecho dos EUA (21:00 UTC no inverno, 20:00 no verao)
     - cron: '20 9 * * 6'      # sabado: apanha o que tiver falhado na semana
   push:
     branches: [main]
@@ -11,6 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       modo: { description: 'tudo, precos ou fichas', default: 'tudo' }
+      intradia: { description: '1 = run a meio da sessao (marca a vela aberta, nao a descarta)', default: '0' }
 permissions:
   contents: write
 concurrency: { group: dados, cancel-in-progress: false }
@@ -44,6 +46,7 @@ jobs:
       - name: Precos (Yahoo)
         if: steps.m.outputs.modo != 'fichas'
         continue-on-error: true
+        env: { INTRADIA: "${{ github.event.inputs.intradia || '0' }}" }
         run: python pipeline/precos.py data/raw data/out
       - name: SEC (financials e filings)
         if: steps.m.outputs.modo == 'tudo'
@@ -66,6 +69,7 @@ jobs:
           ls -la data/out
       - name: Pacote para a app (documentos da base de dados)
         continue-on-error: true
+        env: { MODO: "${{ steps.m.outputs.modo }}${{ github.event.inputs.intradia == '1' && '-intradia' || '' }}" }
         run: |
           rm -rf data/art
           python pipeline/artefacto.py data/out data/art GEN
@@ -76,5 +80,5 @@ jobs:
           cd data
           git symbolic-ref HEAD refs/heads/tmp
           git add -A raw out art
-          git -c user.name=dados-bot -c user.email=dados-bot@users.noreply.github.com commit -qm "dados $(date -u +%FT%TZ) ${{ steps.m.outputs.modo }}"
+          git -c user.name=dados-bot -c user.email=dados-bot@users.noreply.github.com commit -qm "dados $(date -u +%FT%TZ) ${{ steps.m.outputs.modo }} intradia=${{ github.event.inputs.intradia || '0' }}"
           git push -qf origin HEAD:data
