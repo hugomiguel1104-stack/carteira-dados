@@ -2,7 +2,7 @@
 
 <!-- dados {"preco": 66.63, "fv": 80.72, "bear": 43.24, "bull": 108.87, "t1": 62.51, "cheia": 57.30, "irr": 11.94, "upside": 0.211, "data": "27-11-2026", "decisao": "Esperar — a ordem do plano a ≤ $60 mantém-se (1.ª tranche = ponderado dos 4 cenários @required, $62,51)", "quarter": "Q3-26", "invalidadores": "0 de 6 disparados · 4 em vigilância", "moeda": "USD", "par": {"rf": 0.04936, "erp": 0.05, "rf_metodo": "C", "erp_fonte": "Kroll"}, "proximo_report": "2027-02-02", "perfil": "plataforma", "devolucao_fcf_max": 124, "divida_liquida_sobe": true, "ponderado": 71.05, "peso_max": 3.0} -->
 
-`revista 28-11-2026` · `Q3-2026` · `fecho $ 66,63 (27-11-2026)` · `template v6 · plugin v2.2` · `modelo: UBER_DCF.xlsx (pipeline CITÁVEL: G12 verde, G15 OK, ponte fecha ao cêntimo; verificar_xlsx OK); Rf a confirmar no PC` · `fontes: SEC EDGAR (portal, 28-11), 10-Q e ER do Q3-26 (04-11), 10-K FY24/FY25, consenso e pares por web; sem Capital IQ`
+`revista 28-11-2026 · corrigida 14-12-2026 (non-GAAP e Delivery Hero; FV igual)` · `Q3-2026` · `fecho $ 66,63 (27-11-2026)` · `template v6 · plugin v2.2` · `modelo: UBER_DCF.xlsx (pipeline CITÁVEL: G12 verde, G15 OK, ponte fecha ao cêntimo; verificar_xlsx OK); Rf a confirmar no PC` · `fontes: SEC EDGAR (portal, 28-11), 10-Q e ER do Q3-26 (04-11), 10-K FY24/FY25, consenso e pares por web; sem Capital IQ`
 
 ---
 
@@ -104,11 +104,11 @@ A Uber é um marketplace de três lados (consumidores, motoristas/estafetas, com
 
 **O que mudou, e porquê.**
 - **A margem sobre o GB subiu 15 pp desde 2019** (−12,5% → +3,5%): alavanca operacional (custos fixos de plataforma diluídos por um GB 3,5x maior), fim das guerras de subsídios (saída da China, Sudeste Asiático, Rússia) e publicidade no Delivery (margem alta; +$ 176 M YoY no Q3).
-- **Q3-26: o GAAP piorou enquanto o non-GAAP melhorou.** EBITDA GAAP / GB **2,8%** no Q3 (3,9% no Q1, 3,6% no Q2) contra non-GAAP op. income 3,9%. A diferença: R&D +48% ($ 1.273 M; SBC de I&D $ 333 M, rede +$ 130 M, AV), SBC +28% YoY ($ 594 M) e custos da operação DH. Se o Q4 repetir os 2,8%, o Y1 do base (3,5%) fica optimista — invalidador 2.
+- **Q3-26: o GAAP caiu porque entraram reservas e reestruturação, não por piora do negócio.** EBITDA GAAP / GB **2,8%** no Q3 (3,9% no Q1, 3,6% no Q2) contra non-GAAP op. income 3,9%. **O non-GAAP op. income da Uber inclui o SBC** (métrica adoptada no Q4-25, mais perto do GAAP); a diferença de ~$ 857 M para o GAAP são **reservas legais e fiscais ($ 484 M)**, **reestruturação ($ 186 M, os 3.300 despedimentos)** e itens de aquisições. Sem as reservas e a reestruturação, o EBITDA GAAP / GB do Q3 é ~3,9%. *(Corrigido a 14-12: a versão de 28-11 dizia que a diferença era sobretudo SBC — errado; o SBC está dos dois lados.)* O ponto a vigiar passa a ser a **recorrência das reservas** (HMRC, Austrália, classificação de motoristas), não a margem operacional — invalidador 2.
 - **A conversão em caixa está inflacionada e a descer:** 196% do EBITDA em 2024 → 134% no LTM, porque o float abranda (+$ 2,8 mM em 2024, +$ 1,8 mM no LTM) e os diferidos deixaram de ajudar.
 - **A que custo:** capex de 0,6% da receita; sem factoring. O custo escondido é o **SBC** (−$ 2,1 mM/ano) e o **IVA do HMRC** ($ 1,9 mM já pagos e registados como conta a receber; mais $ 1,5 mM a pagar para recorrer, que reduzem o CFO e não passam pelo resultado).
 
-**GAAP vs non-GAAP.** O Adjusted EBITDA ($ 10,7 mM LTM, 4,8% do GB) **soma o SBC** ($ 2,1 mM) e exclui reservas legais, fiscais e regulatórias, custos de aquisições e reavaliações de investimentos. **Add-backs questionados:** o SBC é recorrente (3,5–4% da receita há três anos) — o modelo cobra-o; as reservas legais recorrem (G&A −$ 320 M no Q3 por *menos* reservas, um benefício que não se repete); as reavaliações de investimentos (−$ 1,5 mM no Q1, +$ 1,6 mM no Q2, −$ 0,5 mM no Q3) estão fora do EBIT e o EPS GAAP é inútil para valuation. O modelo usa o EBIT GAAP.
+**GAAP vs non-GAAP.** Duas métricas da Uber, com bases diferentes: o **Adjusted EBITDA** ($ 10,7 mM LTM, 4,8% do GB) **soma o SBC** ($ 2,1 mM); o **non-GAAP op. income** (desde o Q4-25) **cobra o SBC**. Ambas excluem reservas legais, fiscais e regulatórias, reestruturação, custos de aquisições e reavaliações de investimentos. **Add-backs questionados:** o SBC é recorrente (3,5–4% da receita há três anos) — o modelo cobra-o; as reservas legais e fiscais recorrem ($ 484 M só no Q3; HMRC, Austrália, classificação de motoristas todos os anos) — o modelo cobra-as, por isso a margem do base (EBITDA GAAP) fica abaixo do non-GAAP op. income; as reavaliações de investimentos (−$ 1,5 mM no Q1, +$ 1,6 mM no Q2, −$ 0,5 mM no Q3) estão fora do EBIT e o EPS GAAP é inútil para valuation. O modelo usa o EBIT GAAP.
 
 ---
 
@@ -208,11 +208,11 @@ O corte de 83% **não foi uma redução da devolução — foi uma troca**: o di
 | / adj. EBITDA LTM | 0,45x | 0,89x |
 
 **Ponto 3 — o que muda com a Delivery Hero (66,56%) quando consolidar.**
-- **Hoje:** 24,5% em equivalência patrimonial ($ 3,4 mM contabilísticos; ~$ 3,1 mM a mercado) + TRS sobre 4,2%. Os 66,56% são **direitos de compra** (24,52% já detidos + 34,63% entregues na oferta, incluindo a Prosus); a segunda janela fechou a 24-11 (resultado por publicar). Com os TRS, > 70%. **O fecho depende de aprovações de concorrência e regulatórias: 2.º semestre de 2027.**
-- **Dívida:** a Uber paga em caixa ~$ 5–6 mM pelos 34,6% (+ a segunda janela), com a caixa das Euro notes já emitidas ($ 5,2 mM) e o term loan de € 4,0 mM. Consolida a dívida da DH — convertíveis de € 2,9 mM (com mudança de controlo, conversão ajustada para € 48,63 na de 2030; provável put ao par) e term loan de ~$ 1,4 mM, contra ~€ 2,7 mM de caixa pro forma: **~$ 1,7 mM líquidos**. **Dívida bruta pro forma ~$ 22–25 mM; dívida líquida ajustada ~$ 17–18 mM, ~1,4–1,6x o EBITDA combinado.**
-- **Balanço:** entram goodwill e intangíveis de ~$ 13–14 mM (a base de diferença já é de $ 3,0 mM só nos 24,5%), **interesses minoritários de ~30%** da DH (e os minoritários da Talabat) e a reavaliação dos 24,5% a € 41,50 no fecho (ganho contabilístico, não económico).
+- **Hoje:** 24,5% em equivalência patrimonial ($ 3,4 mM contabilísticos; ~$ 3,1 mM a mercado) + TRS sobre 4,2%. **Resultado final da oferta (27-11): ~87,13% do capital** (24,5% já detidos + ~62,6% entregues nas duas janelas; eram 66,56% depois da primeira). **O fecho depende de aprovações de concorrência e regulatórias: 2.º semestre de 2027.** *(Actualizado a 14-12; a versão de 28-11 usava os 66,56%.)*
+- **Dívida:** a Uber paga em caixa **~$ 9,3 mM** pelos ~62,6% entregues (a € 41,50; $ 14,8 mM a 100%), com a caixa das Euro notes já emitidas ($ 5,2 mM), o term loan de € 4,0 mM e o bridge. Consolida a dívida da DH — convertíveis de € 2,9 mM (com mudança de controlo, conversão ajustada para € 48,63 na de 2030; provável put ao par) e term loan de ~$ 1,4 mM, contra ~€ 2,7 mM de caixa pro forma: **~$ 1,7 mM líquidos**. **Dívida bruta pro forma ~$ 25–28 mM; dívida líquida ajustada ~$ 21 mM, ~1,7–1,9x o EBITDA combinado.**
+- **Balanço:** entram goodwill e intangíveis de ~$ 13–14 mM (a base de diferença já é de $ 3,0 mM só nos 24,5%), **interesses minoritários de ~13%** da DH (e os minoritários da Talabat) e a reavaliação dos 24,5% a € 41,50 no fecho (ganho contabilístico, não económico).
 - **Perímetro:** a Uber fica com a DH em 50 mercados (~$ 42 mM de GB em 2025; 14 mercados vendidos à SSW Partners por ~$ 1,6 mM, condicionado ao fecho). GB pro forma 2025: **$ 236 mM** (+22%). Mas o adj. EBITDA da DH é **1,8% do GMV** contra 4,5% da Uber: a margem consolidada cai ~0,5 pp (4,5% → ~4,0% em adj. EBITDA/GB). **Os números da Uber de 2028 não comparam com os de 2026** — os invalidadores 1, 2 e 6 passam a ler-se ex-DH até haver dois trimestres consolidados.
-- **No valor desta ficha:** a DH entra a mercado (24,5% + TRS) e a compra do resto é tratada como troca de caixa por acções a preço de mercado, menos o prémio da oferta (−$ 0,61 mM, −$ 0,30/acção). Sem sinergias e sem destruição adicional. A tese da gestão (sinergias de plataforma) é opção, não base.
+- **No valor desta ficha:** a DH entra a mercado (24,5% + TRS) e a compra do resto é tratada como troca de caixa por acções a preço de mercado, menos o prémio da oferta (−$ 0,61 mM, −$ 0,30/acção, calculado sobre os 34,63% da primeira janela). **Com os 87%, o prémio sobe para ~$ 1,1 mM (−$ 0,54/acção, −$ 0,24 face à ponte): não se mexeu no fair value nesta correcção; entra na revisão do Q4.** Sem sinergias e sem destruição adicional. A tese da gestão (sinergias de plataforma) é opção, não base.
 
 **Trajectória da alavancagem a 2–3 anos** *(base; recompras ao ritmo do FCF do dono; ezCater no Y1, DH no Y2; $ mM)*
 
@@ -220,14 +220,14 @@ O corte de 83% **não foi uma redução da devolução — foi uma troca**: o di
 |---|---|---|---|---|
 | FCF do dono (FCFF do base) | 6,5 | 7,1 | 8,5 | 9,8 |
 | Recompras a 100% do FCF do dono | | 7,1 | 8,5 | 9,8 |
-| M&A em caixa | | 2,3 *(ezCater)* | ~6,0 *(DH)* | — |
-| Dívida líquida ajustada — Uber | 9,6 | 11,9 | 17,9 | 17,9 |
+| M&A em caixa | | 2,3 *(ezCater)* | ~9,3 *(DH a 87%)* | — |
+| Dívida líquida ajustada — Uber | 9,6 | 11,9 | 21,2 | 21,2 |
 | + dívida líquida da DH consolidada | | | ~1,7 | ~1,7 |
 | EBITDA GAAP (base + DH a partir do Y2) | 7,8 | 9,3 | ~12,1 | ~14,0 |
-| **Dívida líquida ajustada / EBITDA** | **1,22x** | **1,28x** | **~1,62x** | **~1,40x** |
-| *Se as recompras voltarem a 124% (FY2025)* | | *1,46x* | *~1,93x* | *~1,84x* |
+| **Dívida líquida ajustada / EBITDA** | **1,22x** | **1,28x** | **~1,89x** | **~1,64x** |
+| *Se as recompras voltarem a 124% (FY2025)* | | *1,46x* | *~2,20x* | *~2,07x* |
 
-*O que isto mostra:* com a DH, a Uber passa de ~0,6x (Dez-25) para ~1,6x no fecho; se repetir 2025 nas recompras, chega a ~1,9x — perto de 2x numa empresa sem rating de topo (a confirmar) e com $ 2,9 mM a vencer em 2028. Não é um problema de solvência; é o fim da folga que justificava recomprar acima do valor ponderado.
+*O que isto mostra:* com a DH a 87%, a Uber passa de ~0,6x (Dez-25) para **~1,9x no fecho**; se repetir 2025 nas recompras, chega a **~2,2x — acima do limite de 2,0x do invalidador 6** — numa empresa sem rating de topo (a confirmar) e com $ 2,9 mM a vencer em 2028. *(Com os 66,56% da versão de 28-11 eram ~1,6x e ~1,9x.)* As recompras têm de ficar modestas até ao fecho. Não é um problema de solvência; é o fim da folga que justificava recomprar acima do valor ponderado.
 
 **Stress do pior ano (2020) na estrutura de hoje.** Choque de 12 meses: Mobility −45% de GB (como em 2020), Delivery +20%; GB total ~−13%.
 
@@ -238,9 +238,9 @@ O corte de 83% **não foi uma redução da devolução — foi uma troca**: o di
 | − Float de seguros que se inverte (sinistros pagos com menos viagens novas) | ~−2,5 |
 | − Capex | −0,3 |
 | **FCF no ano de stress** | **~−1,3** |
-| Necessidades: FCF −1,3 + maturidades 2028 (2,9) + DH (~6,0) + ezCater (2,3) | **~12,5** |
+| Necessidades: FCF −1,3 + maturidades 2028 (2,9) + DH a 87% (~9,3) + ezCater (2,3) | **~15,8** |
 | Fontes: caixa 10,1 + revolver 7,7 (+ term loan DH € 4,0 = 4,6) | 17,8 (22,4) |
-| **Cobertura** | **1,4x (1,8x com o term loan)** |
+| **Cobertura** | **1,1x (1,4x com o term loan)** *(eram 1,4x e 1,8x com os 66,56%)* |
 
 **No valor** *(DCF: GB −15% no Y1, +20% no Y2, depois o base; margem 1,5% e 2,8% nesses anos)*: **$ 59,14 @WACC e $ 51,67 @WACC+1 pp** (−27% e −36% contra o base). A Uber aguentava um 2020 sem emitir acções — pararia as recompras, como em qualquer cenário. O risco está no **preço de mercado** (em 2020 a acção foi a $ 14–21) e em coincidir com o fecho da DH.
 
@@ -253,7 +253,7 @@ O corte de 83% **não foi uma redução da devolução — foi uma troca**: o di
 | Driver | Y1 | Y2 | Y3 | Y4 | Y5 | Y10 | Âncora (histórico · guidance · consenso) |
 |---|---|---|---|---|---|---|---|
 | Crescimento do GB | 17,5% | 14,0% | 12,0% | 10,5% | 9,0% | 4,0% | LTM +23%; 5 trimestres ≥ 20% cc; Q4-26 guiado +18–22% cc; Mobility com restrição de oferta. CAGR 10a 9,2% |
-| EBITDA / GB *(SBC dentro)* | 3,50% | 3,67% | 3,83% | 4,00% | 4,17% | 4,50% | LTM 3,46%; Q3 2,8% (GAAP) / 3,9% (non-GAAP); segmentos FY25: Mobility 8,1%, Delivery 3,9% |
+| EBITDA / GB *(SBC dentro)* | 3,50% | 3,67% | 3,83% | 4,00% | 4,17% | 4,50% | LTM 3,46%; Q3 2,8% (GAAP; ~3,9% sem reservas e reestruturação) / 3,9% (non-GAAP op. income, SBC dentro); segmentos FY25: Mobility 8,1%, Delivery 3,9% |
 | Capex / GB | 0,15% | | | | | 0,15% | LTM 0,14% |
 | Imposto | 21% | 21% | 22% | 23% | 24% | 24% | NOL federal de $ 4,1 mM ilimitado |
 | Float / NWC | 0 | | | | | 0 | Fora do FCF, por construção |
@@ -437,11 +437,11 @@ A 5 anos, com o preço a convergir para o fair value do base (saída implícita 
 | # | Afirmação | Invalidador observável | Onde | Estado |
 |---|---|---|---|---|
 | 1 | O compounding continua | GB abaixo de 15% cc dois trimestres seguidos (ex-DH depois do fecho) | ER | OK — 20% no Q3; Q4 guiado 18–22% |
-| 2 | A margem sobe | EBITDA GAAP / GB (SBC dentro) abaixo de 3,0% dois trimestres seguidos, **ou** non-GAAP op. income / GB abaixo de 3,5% | 10-Q / ER | **Em vigilância** — Q3 2,8% GAAP (1 de 2); non-GAAP 3,9% |
+| 2 | A margem sobe | Non-GAAP op. income / GB (SBC dentro) abaixo de 3,5% dois trimestres seguidos, **ou** reservas legais e fiscais + reestruturação acima de 0,5% do GB em base LTM *(redefinido a 14-12: o teste antigo sobre o EBITDA GAAP disparava com reservas, não com margem)* | 10-Q / ER | **Em vigilância** — non-GAAP 3,9% (OK); reservas + reestruturação $ 670 M no Q3 (1,1% do GB num trimestre), LTM por apurar |
 | 3 | A Uber capta a procura AV (principal) | Austin/Atlanta: GB da Uber > 5 pp abaixo da média dos EUA dois trimestres após Jan-2028, **ou** < 2.000 AV de terceiros na app no fim de 2027 | Call / ER | **Em vigilância** — Waymo sai da exclusividade; Phoenix separada |
 | 4 | O capital é bem alocado | Recompras > 100% do FCF do dono dois anos seguidos **com** preço médio acima do ponderado, ou (recompras + M&A) > 150% do FCF do dono dois anos com dívida líquida ajustada > 1,5x | 10-Q / 10-K | **Em vigilância** — FY25 124% a ~$ 85; 2026 ~220% com a DH; alavancagem 1,22x |
 | 5 | Mobility monetiza | Receita de Mobility pro forma (ex-UK) a crescer > 5 pp abaixo do GB mais dois trimestres | 10-Q | **Em vigilância** — Q3 +12% vs +18% (6 pp) |
-| 6 | A DH paga o custo de capital | Adj. EBITDA / GMV da DH abaixo de 2,5% em 2028, **ou** dívida líquida ajustada / EBITDA > 2,0x dois trimestres depois do fecho | 10-Q pós-fecho | Por saber (fecho no 2.º semestre de 2027) |
+| 6 | A DH paga o custo de capital | Adj. EBITDA / GMV da DH abaixo de 2,5% em 2028, **ou** dívida líquida ajustada / EBITDA > 2,0x dois trimestres depois do fecho | 10-Q pós-fecho | Por saber (fecho no 2.º semestre de 2027) — com 87% a projecção no fecho é ~1,9x, e ~2,2x se as recompras voltarem a 124% do FCF do dono |
 
 **Catalisadores com data:** 09-12 FOMC (não comprar nesse dia) · 10-12 CPI · fecho da ezCater (Q4-26/Q1-27) · **~02-02-2027 resultados Q4-26** (margem GAAP, recompras, guidance FY27) · Q1-27 (o UK sai da comparação de receita) · recurso do IVA no Reino Unido (sem data) · fecho da DH no 2.º semestre de 2027 · **Jan-2028 fim da exclusividade da Waymo em Austin/Atlanta; Mai-2028 fim do contrato** · 2028 maturidades de $ 2,9 mM.
 
@@ -468,7 +468,7 @@ A 5 anos, com o preço a convergir para o fair value do base (saída implícita 
 
 *~ = estimativa (Q1-25 e Q1-26 do guidance e do non-GAAP op. income; Q4-25 do crescimento de 35% anunciado). Confirmar no CapIQ.*
 
-**Reconciliação do non-GAAP do Q3-26:** EBIT GAAP 1.447 + SBC 594 + outros (aquisições, reservas legais, amortização de intangíveis adquiridos) ~259 = non-GAAP op. income ~2.300; + D&A non-GAAP ~660 = adj. EBITDA 2.960. Segmentos: Mobility 2.362 + Delivery 1.057 − Freight 33 = 3.386; corporate G&A e Platform R&D ~−1.090.
+**Reconciliação do non-GAAP do Q3-26** *(corrigida a 14-12)*: EBIT GAAP 1.447 + reservas legais e fiscais 484 + reestruturação 186 + outros (aquisições, amortização de intangíveis adquiridos) ~187 = **non-GAAP op. income ~2.300, com o SBC dentro**; + SBC 594 + D&A e outros ~66 = adj. EBITDA 2.960. Segmentos: Mobility 2.362 + Delivery 1.057 − Freight 33 = 3.386; corporate G&A e Platform R&D ~−1.090.
 
 **Mobility pro forma do UK:** Q3-26 7.520 + 1.100 = 8.620 (+12,2% vs 7.682); 9M-26 21.681 + 3.200 = 24.881 (+15,9% vs 21.466).
 
@@ -504,6 +504,8 @@ As tabelas das secções 2, 4, 6 e 11 substituem os gráficos nesta versão. O `
 | **28-11-2026** | **$ 66,63** | **$ 80,72** | **$ 71,05 · $ 62,51 @req** | **11,94% · 10,91% ponderado** | **Esperar; T1 a ≤ $ 60 mantém-se; cheia < $ 57,30; peso máx. 3%** |
 
 ## F. Changelog
+
+**14-12-2026 — correcção (fair value e decisão iguais).** Depois da leitura da revisão do Afonso (14-12): (1) **erro corrigido** — o non-GAAP op. income da Uber inclui o SBC; a diferença para o GAAP no Q3 são reservas legais e fiscais ($ 484 M) e reestruturação ($ 186 M), não SBC (§4, §7, Anexo A); o EBITDA GAAP / GB do Q3 sem esses itens é ~3,9%; o modelo não muda porque usa o EBIT GAAP. (2) **Delivery Hero a ~87,13%** (resultado final de 27-11; eram 66,56%): caixa a pagar ~$ 9,3 mM, dívida líquida ajustada ~1,9x no fecho (~2,2x com recompras a 124%), cobertura no stress de 2020 1,1x (1,4x com o term loan), minoritários ~13%; o prémio da oferta sobe para ~$ 1,1 mM (−$ 0,24/acção face à ponte), a reflectir na revisão do Q4. (3) **Invalidador 2 redefinido** para o non-GAAP op. income e a recorrência das reservas; invalidador 6 com a projecção a 87%. Peso máximo (3%) por decidir pelo Hugo (alternativas ~4–5% pela regra comum).
 
 **28-11-2026 — ficha refeita no template v6 (perfil plataforma).** A versão de 23-11 vai para `_arquivo/UBER_Ficha_20261123.md`; o config de 29-10 para `_arquivo/config_UBER_20261029b.json`. Mudanças:
 - **Estrutura:** secções 0–12 do v6; histórico FY2017–LTM com 2019–2020; alocação de capital com os quatro testes.
