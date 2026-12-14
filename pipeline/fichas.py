@@ -15,7 +15,7 @@ Uso: python pipeline/fichas.py <raw> <out>
 """
 import sys, re, json, shutil, tempfile, importlib.util, traceback
 from pathlib import Path
-from comum import cfg, guardar, ler, mark, AGORA, RAIZ
+from comum import universo, cfg, guardar, ler, mark, AGORA, RAIZ
 
 RAW, OUT = sys.argv[1], sys.argv[2]
 FICHAS = Path(RAIZ) / 'fichas'
@@ -178,7 +178,7 @@ def uma(e):
 
 
 def main():
-    uni = [e for e in cfg('universo.json')['empresas'] if e.get('ficha')]
+    uni = [e for e in universo() if e.get('ficha')]
     velho = {x['t']: x for x in (ler(OUT, 'fichas.json', {}) or {}).get('fichas', [])}
     fichas, erros = [], []
     for e in uni:

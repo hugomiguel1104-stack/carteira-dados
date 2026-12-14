@@ -50,3 +50,63 @@ def ler(pasta, nome, defeito=None):
 
 def rd(x, n=6):
     return None if x is None else float(f'%.{n}g' % x)
+
+
+_SUFIXO = (('nasdaq', ''), ('nyse', ''), ('amex', ''), ('enxtam', '.AS'), ('amsterdam', '.AS'), ('xetra', '.DE'),
+           ('xtra', '.DE'), ('frankfurt', '.DE'), ('enxtpa', '.PA'), ('paris', '.PA'), ('lse', '.L'), ('london', '.L'))
+
+
+def _ficha_md(pasta):
+    """O ficheiro <TICKER>_Ficha.md na raiz da pasta (sem data no nome), ou None."""
+    for f in sorted(os.listdir(pasta)):
+        if f.endswith('_Ficha.md') and f.count('_') == 1:
+            return f
+    return None
+
+
+def _bolsa(md_path):
+    """Bolsa lida do titulo da ficha: '# Ficha de Empresa — Nome (TICKER · Bolsa)'."""
+    try:
+        with open(md_path, encoding='utf-8') as fh:
+            for linha in fh:
+                if linha.startswith('#') and '·' in linha:
+                    return linha.rsplit('·', 1)[1].strip(' )\n').lower()
+    except Exception:  # noqa: BLE001
+        pass
+    return ''
+
+
+def universo():
+    """Empresas de cfg/universo.json, acertadas pelas pastas em fichas/.
+
+    - Entrada sem ficha (ou com pasta que ja nao existe) e com pasta <TICKER>_Ficha.md em fichas/ -> passa a ter ficha.
+    - Entrada cuja pasta de ficha nao existe e sem outra pasta -> ficha None (nao parte o passo das fichas).
+    - Pasta com ficha de um ticker que nao esta no universo -> entra no grupo 'extra' (preco pelo sufixo da bolsa).
+    Assim uma ficha nova aparece no portal so por existir na pasta Analise Acoes.
+    """
+    emp = [dict(e) for e in cfg('universo.json')['empresas']]
+    base = os.path.join(RAIZ, 'fichas')
+    achadas = {}
+    if os.path.isdir(base):
+        for d in sorted(os.listdir(base)):
+            p = os.path.join(base, d)
+            if d.startswith(('_', '.')) or not os.path.isdir(p):
+                continue
+            md = _ficha_md(p)
+            if md:
+                achadas[md.split('_')[0].upper()] = (d, os.path.join(p, md))
+    vistos = set()
+    for e in emp:
+        t = e['t'].upper()
+        vistos.add(t)
+        existe = bool(e.get('ficha')) and os.path.isdir(os.path.join(base, e['ficha']))
+        if not existe:
+            e['ficha'] = achadas[t][0] if t in achadas else None
+    for t, (d, md) in achadas.items():
+        if t in vistos:
+            continue
+        b = _bolsa(md)
+        suf = next((s for k, s in _SUFIXO if k in b), '')
+        emp.append({'t': t, 'nome': t, 'grupo': 'extra', 'yahoo': t + suf, 'us': t if suf == '' else None,
+                    'ficha': d, 'auto': True})
+    return emp

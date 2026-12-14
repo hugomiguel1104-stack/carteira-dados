@@ -40,8 +40,10 @@ def doc_id(s):
 
 docs = {}
 cfg = lambda n: json.load(open(os.path.join(RAIZ, 'cfg', n), encoding='utf-8'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comum import universo  # noqa: E402
 precos = ler('precos.json', {}) or {}
-docs['meta'] = {'lido': precos.get('lido'), 'intradia': precos.get('intradia', 0), 'modo': os.environ.get('MODO'), 'estado': ler('estado.json', {}), 'uni': cfg('universo.json')['empresas'],
+docs['meta'] = {'lido': precos.get('lido'), 'intradia': precos.get('intradia', 0), 'modo': os.environ.get('MODO'), 'estado': ler('estado.json', {}), 'uni': universo(),
                 'mercado': cfg('mercado.json')}
 docs['cal'] = ler('calendario.json', {}) or {}
 econ = ler('mk_econ.json', []) or []

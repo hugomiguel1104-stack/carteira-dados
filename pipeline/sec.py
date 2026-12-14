@@ -11,7 +11,7 @@ Uma empresa que falha mantem a ultima copia boa.
 Uso: SEC_UA="nome email" python pipeline/sec.py <raw> <out>
 """
 import os, sys, time, datetime as dt
-from comum import cfg, get, guardar, ler, mark, AGORA
+from comum import universo, cfg, get, guardar, ler, mark, AGORA
 
 RAW, OUT = sys.argv[1], sys.argv[2]
 UA = os.environ.get('SEC_UA') or 'carteira-dados contacto-em-falta@example.com'
@@ -193,7 +193,7 @@ def empresa(e, cik, moeda_pref):
 
 
 def main():
-    uni = [e for e in cfg('universo.json')['empresas'] if e.get('us')]
+    uni = [e for e in universo() if e.get('us')]
     mapa = get('https://www.sec.gov/files/company_tickers.json', hdr=H) or {}
     ciks = {v['ticker'].upper(): int(v['cik_str']) for v in mapa.values()}
     velho = {x['t']: x for x in (ler(OUT, 'sec.json', {}) or {}).get('empresas', [])}

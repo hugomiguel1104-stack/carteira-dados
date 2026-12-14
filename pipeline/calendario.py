@@ -11,7 +11,7 @@ Uso: python pipeline/calendario.py <raw> <out>
 """
 import sys, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
-from comum import cfg, get, guardar, ler, mark, AGORA, HOJE
+from comum import universo, cfg, get, guardar, ler, mark, AGORA, HOJE
 
 RAW, OUT = sys.argv[1], sys.argv[2]
 NQ = {'Origin': 'https://www.nasdaq.com', 'Referer': 'https://www.nasdaq.com/'}
@@ -27,7 +27,7 @@ def num(x):
 
 
 def main():
-    uni = [e for e in cfg('universo.json')['empresas'] if e.get('us')]
+    uni = [e for e in universo() if e.get('us')]
     quer = {e['us'].upper(): e['t'] for e in uni}
     velho = ler(OUT, 'calendario.json', {}) or {}
     dias = [HOJE + dt.timedelta(days=k) for k in range(-100, 101)]

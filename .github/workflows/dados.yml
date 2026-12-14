@@ -38,7 +38,7 @@ jobs:
         id: m
         run: |
           M="${{ github.event.inputs.modo }}"
-          if [ -z "$M" ]; then if [ "${{ github.event_name }}" = "push" ]; then M=fichas; else M=tudo; fi; fi
+          if [ -z "$M" ]; then if [ "${{ github.event_name }}" = "push" ]; then M=precos; else M=tudo; fi; fi
           echo "modo=$M" >> "$GITHUB_OUTPUT"
       - name: Fichas
         continue-on-error: true

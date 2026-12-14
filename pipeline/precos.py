@@ -11,7 +11,7 @@ Uso: python pipeline/precos.py <raw> <out>
 import os, sys, time, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
-from comum import cfg, get, guardar, ler, mark, rd, AGORA
+from comum import universo, cfg, get, guardar, ler, mark, rd, AGORA
 
 RAW, OUT = sys.argv[1], sys.argv[2]
 # run a meio da sessao (tarefa das 16:00): mantem a vela aberta de futuros, cambio e cripto e marca-a como intradia
@@ -113,7 +113,7 @@ def semanal(pts, anos=10):
 
 
 def main():
-    uni, mk = cfg('universo.json')['empresas'], cfg('mercado.json')
+    uni, mk = universo(), cfg('mercado.json')
     pedidos = [(e['yahoo'], 'empresa', e['t'], e['nome']) for e in uni]
     pedidos += [(s, 'indice', s, n) for s, n, _ in mk['indices']]
     pedidos += [(s, 'setor_eua', s, n) for s, n in mk['setores_eua']]
