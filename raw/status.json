@@ -1,0 +1,32 @@
+{
+"fichas": {
+"tried": "2026-12-19T07:16Z",
+"at": "2026-12-19T07:16Z",
+"ok": true,
+"note": "15 de 15 fichas lidas"
+},
+"precos": {
+"tried": "2026-12-19T07:16Z",
+"at": "2026-12-19T07:16Z",
+"ok": true,
+"note": "67 de 67 simbolos lidos"
+},
+"sec": {
+"tried": "2026-12-19T07:16Z",
+"at": "2026-12-19T07:16Z",
+"ok": true,
+"note": "18 de 18 empresas lidas"
+},
+"calendario": {
+"tried": "2026-12-17T07:23Z",
+"ok": true,
+"note": "73 de 73 dias passados lidos; 29 eventos",
+"at": "2026-12-17T07:23Z"
+},
+"econ": {
+"tried": "2026-12-19T07:25Z",
+"at": "2026-12-19T07:25Z",
+"ok": true,
+"note": "17 of 17 series read"
+}
+}
